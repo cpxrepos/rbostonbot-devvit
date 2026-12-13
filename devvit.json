@@ -1,0 +1,68 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "rbostonbot-devvit",
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "dev": {
+    "subreddit": "christalksfootball"
+  },
+  "permissions": {
+    "http": {
+      "enable": true,
+      "domains": ["api-v3.mbta.com", "api.weatherapi.com"]
+    },
+    "reddit": {
+      "enable": true,
+      "scope": "moderator"
+    }
+  },
+  "scheduler": {
+    "tasks": {
+      "update-boston-status": {
+        "endpoint": "/internal/scheduler/update-boston-status",
+        "cron": "*/5 * * * *"
+      },
+      "clean-crowd-control": {
+        "endpoint": "/internal/scheduler/clean-crowd-control",
+        "cron": "*/5 * * * *"
+      }
+    }
+  },
+  "settings": {
+    "global": {
+      "mbtaApiKey": {
+        "type": "string",
+        "label": "MBTA API key",
+        "isSecret": true
+      },
+      "weatherApiKey": {
+        "type": "string",
+        "label": "WeatherAPI key",
+        "isSecret": true
+      }
+    },
+    "subreddit": {
+      "weeklyThreadTitle": {
+        "type": "string",
+        "label": "Weekly thread title text",
+        "defaultValue": "Weekly Discussion Thread"
+      },
+      "minimumMbtaSeverity": {
+        "type": "number",
+        "label": "Minimum MBTA alert severity",
+        "defaultValue": 1
+      },
+      "crowdControlCleanupEnabled": {
+        "type": "boolean",
+        "label": "Mark Crowd Control removals as spam",
+        "defaultValue": true
+      }
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  }
+}
