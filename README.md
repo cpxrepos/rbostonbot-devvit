@@ -40,8 +40,29 @@ npm run launch    # Upload and submit for publication
 
 ## Fetch Domains
 
-- `api.weatherapi.com` - Retrieves the current Boston forecast and air-quality data used in the weekly status update. Requests contain the configured API key and the fixed Boston location; no Reddit user data is sent.
-- `api-v3.mbta.com` - Retrieves public MBTA subway and light-rail service alerts used in the weekly status update. Requests contain the configured API key and route filters; no Reddit user data is sent.
+This project is a migration of the existing `u/rBostonBot` Reddit Data API bot to
+Devvit. The scheduled status update needs current weather and transit information;
+Devvit and the Reddit API do not provide either dataset.
+
+- `api.weatherapi.com` - Public, documented weather-data API. The server makes one
+  read-only `GET /v1/forecast.json` request every five minutes for the fixed Boston
+  coordinates. It requests current conditions, hourly forecast data, and air-quality
+  data for the weekly status update. The request contains the WeatherAPI key stored
+  as a Devvit secret and fixed query parameters only. It does not contain Reddit
+  usernames, post or comment content, subreddit activity, or other Reddit user data.
+  Documentation: <https://www.weatherapi.com/docs/>
+- `api-v3.mbta.com` - The Massachusetts Bay Transportation Authority's public,
+  documented V3 service API. The server makes one read-only `GET /alerts` request
+  every five minutes, filtered to Boston subway and light-rail routes, so the weekly
+  status update can display current service disruptions. The request contains the
+  MBTA API key stored as a Devvit secret and route filters only. It does not contain
+  Reddit usernames, post or comment content, subreddit activity, or other Reddit
+  user data. Documentation: <https://api-v3.mbta.com/docs/swagger/index.html>
+
+Both domains are exact API hostnames, not personal infrastructure. The app performs
+these calls only from its Devvit server scheduler over HTTPS, does not expose a
+client-side proxy, and does not send Reddit data to either provider. Both domains
+return only data that is displayed in the app's r/Boston weekly status update.
 
 See `MIGRATION.md` for the PRAW-to-Devvit design mapping and rollout caveat.
 
